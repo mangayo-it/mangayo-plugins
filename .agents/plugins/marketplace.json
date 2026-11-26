@@ -1,0 +1,22 @@
+{
+  "name": "mangayo",
+  "interface": {
+    "displayName": "MangaYo"
+  },
+  "plugins": [
+    {
+      "name": "mangayo",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mangayo-it/mangayo-plugins.git",
+        "path": "./plugins/openai/mangayo",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Shopping"
+    }
+  ]
+}

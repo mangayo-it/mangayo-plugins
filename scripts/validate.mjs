@@ -1,0 +1,32 @@
+// Sanity checks on the manifests: valid JSON, same version everywhere, every skill has name and description.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+const errors = [];
+
+const claude = read("plugins/claude/mangayo/.claude-plugin/plugin.json");
+const openai = read("plugins/openai/mangayo/.codex-plugin/plugin.json");
+const claudeMcp = read("plugins/claude/mangayo/.mcp.json");
+const openaiMcp = read("plugins/openai/mangayo/.mcp.json");
+const claudeMarket = read(".claude-plugin/marketplace.json");
+read(".agents/plugins/marketplace.json");
+
+const versions = new Set([claude.version, openai.version, claudeMarket.plugins[0].version]);
+if (versions.size !== 1) errors.push(`versions differ: ${[...versions].join(", ")}`);
+if (claudeMcp.mcpServers.mangayo.url !== openaiMcp.mangayo.url) errors.push("the two plugins point at different MCP URLs");
+if (/(mcp|plugin)$/i.test(openai.interface.displayName)) errors.push("OpenAI displayName must not end in MCP or Plugin");
+
+for (const name of readdirSync(join(root, "skills"))) {
+  const text = readFileSync(join(root, "skills", name, "SKILL.md"), "utf8");
+  const fm = text.match(/^---\n([\s\S]*?)\n---/);
+  if (!fm || !/^name: /m.test(fm[1]) || !/^description: /m.test(fm[1])) errors.push(`skills/${name}: missing frontmatter`);
+  else if (!fm[1].includes(`name: ${name}`)) errors.push(`skills/${name}: name does not match folder`);
+}
+
+if (errors.length) {
+  for (const e of errors) console.error(e);
+  process.exit(1);
+}
+console.log("manifests ok");

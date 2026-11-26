@@ -1,0 +1,37 @@
+{
+  "name": "mangayo",
+  "version": "0.1.0",
+  "description": "Search MangaYo, the Italian online manga shop: live prices, availability, preorders, every edition and volume of a series, subscriptions.",
+  "author": {
+    "name": "MangaYo",
+    "url": "https://mangayo.it"
+  },
+  "homepage": "https://mangayo.it",
+  "repository": "https://github.com/mangayo-it/mangayo-plugins",
+  "license": "MIT",
+  "keywords": [
+    "manga",
+    "fumetti",
+    "anime",
+    "shopping",
+    "ecommerce",
+    "italia",
+    "mangayo"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MangaYo",
+    "shortDescription": "Manga, fumetti e collezionabili: prezzi e disponibilità in tempo reale.",
+    "longDescription": "Cerca nel catalogo di MangaYo, il negozio online italiano di manga, fumetti giapponesi, collezionabili e card game. Prezzi aggiornati in tempo reale (IVA e sconti inclusi), disponibilità, preordini, tutte le edizioni e i volumi di una serie, abbonamenti. Chiedi un volume, una serie o un consiglio di lettura: l'assistente trova cosa c'è e ti dà il link per comprarlo su mangayo.it.",
+    "developerName": "MangaYo",
+    "category": "Shopping",
+    "websiteURL": "https://mangayo.it",
+    "defaultPrompt": [
+      "Quanto costa One Piece 110 su MangaYo ed è disponibile?",
+      "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
+    ],
+    "privacyPolicyURL": "https://mangayo.it/content/8-privacy-policy",
+    "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni"
+  }
+}
