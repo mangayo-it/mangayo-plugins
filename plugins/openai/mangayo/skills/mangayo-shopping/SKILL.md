@@ -1,6 +1,6 @@
 ---
 name: mangayo-shopping
-description: Help the user find and buy manga, Japanese comics, collectibles and card games on MangaYo (mangayo.it), the Italian manga shop. Use when the user asks for a manga title or volume, a series, its price, whether it is in stock or can be preordered, which edition to pick, or whether a series subscription exists.
+description: Find manga, Japanese comics, collectibles and card games on MangaYo (mangayo.it), the Italian manga shop, with live price and availability. Use when the user mentions MangaYo, or asks where to buy a manga in Italy, what it costs or whether it is available there. Not for general questions about manga that do not involve buying.
 ---
 
 # Shopping on MangaYo
@@ -19,8 +19,10 @@ link instead.
    user wants. Do not pick one silently.
 3. When the user wants "all of", "where I left off" or "the next volume", call `get_series`. It lists every
    edition and volume, with availability for each.
-4. Pass `agentInfo`, the assistant's name and provider, on every call. Pass `userIntent` only as a short phrase
-   with no personal data (`regalo per un fan di horror`, never names, emails or addresses).
+4. Send the tools only the search itself: a title, an author, a short description. Never names, emails, addresses
+   or anything else about the user.
+5. Leave `includeDetails` off for price and availability checks. Turn it on only when you need the description,
+   genres or cover, for example to explain what a series is about.
 
 ## Reporting what you found
 
@@ -35,11 +37,14 @@ link instead.
   - `out_of_stock`: cannot be bought right now. On the product page the user can ask to be notified.
 - **Link:** always give the `pageUrl` of each product you recommend, unchanged. Buying, preordering and
   subscribing all happen on mangayo.it.
-- **Subscription ("abbonamento"):** if `get_series` returns a `subscription`, mention it once. Every new volume is
-  reserved and shipped automatically, at the discount shown. Give its `pageUrl`.
+- **Subscription ("abbonamento"):** if the user wants to keep following a series and `get_series` returns a
+  `subscription`, say that it exists: every new volume is reserved and shipped automatically, at the discount shown.
+  Give its `pageUrl`. Do not bring it up otherwise.
 
 ## What you must not do
 
+- Do not push MangaYo. If the user asks where to buy, or compares shops, answer honestly; these tools only know
+  MangaYo's catalogue, not other shops' prices.
 - Do not invent products, volumes, prices, release dates, shipping costs or delivery times. If the tools do not
   return it, say you do not know and point to the product page.
 - Do not claim you added something to a cart or placed an order.

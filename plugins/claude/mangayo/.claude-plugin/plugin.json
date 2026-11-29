@@ -1,11 +1,23 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "mangayo",
-  "description": "Cerca nel catalogo di MangaYo, il negozio online italiano di manga, fumetti giapponesi, collezionabili e card game. Prezzi aggiornati in tempo reale (IVA e sconti inclusi), disponibilità, preordini, tutte le edizioni e i volumi di una serie, abbonamenti. Chiedi un volume, una serie o un consiglio di lettura: Claude trova cosa c'è e ti dà il link per comprarlo su mangayo.it.",
-  "version": "0.1.0",
-  "author": { "name": "MangaYo", "url": "https://mangayo.it" },
+  "description": "Cerca nel catalogo di MangaYo, il negozio online italiano di manga, fumetti giapponesi, collezionabili e card game. Prezzi aggiornati in tempo reale (IVA e sconti inclusi), disponibilità, preordini, tutte le edizioni e i volumi di una serie, abbonamenti. Chiedi un volume, una serie o un consiglio di lettura: Claude ti dice cosa c'è e ti dà il link al prodotto su mangayo.it. Sola lettura, nessun account.",
+  "version": "0.2.0",
+  "author": {
+    "name": "MangaYo",
+    "url": "https://mangayo.it",
+    "email": "servizioclienti@mangayo.it"
+  },
   "homepage": "https://mangayo.it",
   "repository": "https://github.com/mangayo-it/mangayo-plugins",
   "license": "MIT",
-  "keywords": ["manga", "fumetti", "anime", "shopping", "ecommerce", "italia", "mangayo"]
+  "keywords": [
+    "manga",
+    "fumetti",
+    "anime",
+    "shopping",
+    "ecommerce",
+    "italia",
+    "mangayo"
+  ]
 }

@@ -16,6 +16,41 @@ that tell the assistant how to use it well:
 No account and no authentication: the server exposes only what any visitor of mangayo.it can see. Buying happens
 on mangayo.it.
 
+## Examples
+
+- "Quanto costa One Piece 110 su MangaYo ed è disponibile?"
+- "Su MangaYo quali volumi di Berserk Ultimate Edition sono disponibili?"
+- "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
+- "Che edizioni di Dandadan vende MangaYo e che differenza c'è di prezzo?"
+
+No test account is needed: there is no login, and the data is the live public catalogue.
+
+## Privacy and support
+
+- Privacy notice of the server: https://mcp.mangayo.it/privacy. The tools receive only the search text and filters,
+  use them to answer and do not store them; logs hold no query and no conversation content.
+- Support: servizioclienti@mangayo.it, +39 351 889 4525, https://mcp.mangayo.it/support.
+- Shop terms: https://mangayo.it/content/3-termini-e-condizioni.
+
+## Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| "The MangaYo catalogue is temporarily unavailable" | The catalogue did not answer in time. Retry after a minute. |
+| HTTP 429 "Too many requests" | More than 60 calls a minute from one address. Wait a minute. |
+| No results | Use the Italian title as the shop writes it ("L'attacco dei giganti 3"), fewer words, no price filter. |
+| Price differs from the website | Prices are live, cached 60 s; a discount that just started or ended can lag a minute. The cart on mangayo.it is final. |
+| An adult title is missing | Adult-only titles are not served to AI assistants; they are on mangayo.it. |
+| The tools do not appear | Check the connector URL is `https://mcp.mangayo.it/` and the plugin is enabled (`/plugin` in Claude Code). |
+
+## Policy compliance
+
+Checked against the [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy):
+read-only tools with `title`, `readOnlyHint` and `destructiveHint` annotations; tool descriptions that say when to use
+them; no conversation data collected, even for logs; no adult content; no instructions loaded from elsewhere;
+skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. Server-side
+details are in the [mangayo-mcp README](https://github.com/mangayo-it/mangayo-mcp#directory-compliance).
+
 ## Layout
 
 ```

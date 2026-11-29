@@ -1,10 +1,11 @@
 {
   "name": "mangayo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Search MangaYo, the Italian online manga shop: live prices, availability, preorders, every edition and volume of a series, subscriptions.",
   "author": {
     "name": "MangaYo",
-    "url": "https://mangayo.it"
+    "url": "https://mangayo.it",
+    "email": "servizioclienti@mangayo.it"
   },
   "homepage": "https://mangayo.it",
   "repository": "https://github.com/mangayo-it/mangayo-plugins",
@@ -29,9 +30,10 @@
     "websiteURL": "https://mangayo.it",
     "defaultPrompt": [
       "Quanto costa One Piece 110 su MangaYo ed è disponibile?",
+      "Su MangaYo quali volumi di Berserk Ultimate Edition sono disponibili?",
       "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
     ],
-    "privacyPolicyURL": "https://mangayo.it/content/8-privacy-policy",
+    "privacyPolicyURL": "https://mcp.mangayo.it/privacy",
     "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni"
   }
 }
