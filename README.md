@@ -19,7 +19,7 @@ on mangayo.it.
 ## Examples
 
 - "Quanto costa One Piece 110 su MangaYo ed è disponibile?"
-- "Su MangaYo quali volumi di Berserk Ultimate Edition sono disponibili?"
+- "Su MangaYo quali volumi di Berserk Deluxe Edition sono disponibili?"
 - "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
 - "Che edizioni di Dandadan vende MangaYo e che differenza c'è di prezzo?"
 

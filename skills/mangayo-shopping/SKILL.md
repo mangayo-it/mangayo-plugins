@@ -12,7 +12,7 @@ link instead.
 ## Finding a product
 
 1. Search with the title the way the Italian shop writes it: series name plus volume number (`One Piece 105`,
-   `Berserk Ultimate Edition 3`). If the user writes the series name in another language, try the Italian or
+   `Berserk Deluxe 3`). If the user writes the series name in another language, try the Italian or
    original title too (`L'attacco dei giganti` / `Attack on Titan`).
 2. A series often has several editions in Italy: standard, new edition, deluxe, box, variant, Japanese import.
    If more than one comes back, say how they differ in edition, price and availability, and ask which one the
