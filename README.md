@@ -1,10 +1,10 @@
-# MangaYo plugins
+# MangaYo! plugins
 
-Plugins that let Claude and ChatGPT/Codex search the catalogue of [MangaYo](https://mangayo.it), the Italian online
+Plugins that let Claude and ChatGPT/Codex search the catalogue of [MangaYo!](https://mangayo.it), the Italian online
 manga shop: live prices (VAT and discounts included), availability, preorders, every edition and volume of a
 series, and series subscriptions.
 
-Each plugin is a thin package around the public MangaYo MCP server, `https://mcp.mangayo.it/mcp`, plus two skills that
+Each plugin is a thin package around the public MangaYo! MCP server, `https://mcp.mangayo.it/mcp`, plus two skills that
 tell the assistant how to use it well:
 
 | Skill | What it does |
@@ -20,11 +20,11 @@ on mangayo.it.
 
 ## Examples
 
-- "Quanto costa One Piece 110 su MangaYo ed è disponibile?"
-- "Su MangaYo quali volumi di Berserk Deluxe Edition sono disponibili?"
-- "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
-- "Che edizioni di Dandadan vende MangaYo e che differenza c'è di prezzo?"
-- "Ho finito Chainsaw Man: cosa c'è di simile su MangaYo?"
+- "Quanto costa One Piece 110 su MangaYo! ed è disponibile?"
+- "Su MangaYo! quali volumi di Berserk Deluxe Edition sono disponibili?"
+- "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo!."
+- "Che edizioni di Dandadan vende MangaYo! e che differenza c'è di prezzo?"
+- "Ho finito Chainsaw Man: su MangaYo! cosa c'è di simile?"
 
 No test account is needed: there is no login, and the data is the live public catalogue.
 
@@ -39,7 +39,7 @@ No test account is needed: there is no login, and the data is the live public ca
 
 | Symptom | What to do |
 |---|---|
-| "The MangaYo catalogue is temporarily unavailable" | The catalogue did not answer in time. Retry after a minute. |
+| "The MangaYo! catalogue is temporarily unavailable" | The catalogue did not answer in time. Retry after a minute. |
 | HTTP 429 "Too many requests" | More than 60 calls a minute from one address. Wait a minute. |
 | No results | Use the Italian title as the shop writes it ("L'attacco dei giganti 3"), fewer words, no price filter. |
 | Price differs from the website | Prices are live, cached 60 s; a discount that just started or ended can lag a minute. The cart on mangayo.it is final. |
@@ -51,7 +51,7 @@ No test account is needed: there is no login, and the data is the live public ca
 Checked against the [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy):
 read-only tools with `title`, `readOnlyHint` and `destructiveHint` annotations; tool descriptions that say when to use
 them; no conversation data collected, even for logs; no adult content; no instructions loaded from elsewhere;
-skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. What the server
+skills that trigger only on MangaYo! or a buying intent and never steer the user towards the shop. What the server
 processes is on its [privacy page](https://mcp.mangayo.it/privacy).
 
 ## Layout
