@@ -1,11 +1,11 @@
 ---
 name: manga-recommendations
-description: Recommend manga to read or to give as a gift that can be bought on MangaYo (mangayo.it), with live price and availability. Use when the user asks for recommendations and wants to buy on MangaYo, or asks "cosa posso prendere su MangaYo", "un regalo da MangaYo per chi ama Y". For recommendations with no shopping intent, answer normally without these tools.
+description: Recommend manga to read or to give as a gift that can be bought on MangaYo! (mangayo.it), with live price and availability. Use when the user asks for recommendations and wants to buy on MangaYo!, or asks "cosa posso prendere su MangaYo!", "un regalo da MangaYo! per chi ama Y". For recommendations with no shopping intent, answer normally without these tools.
 ---
 
-# Manga recommendations, available on MangaYo
+# Manga recommendations, available on MangaYo!
 
-When the user wants to buy what you recommend on MangaYo, suggest titles first, then check each one with the MangaYo
+When the user wants to buy what you recommend on MangaYo!, suggest titles first, then check each one with the MangaYo!
 tools before you present it, so that every price and availability you give is real.
 
 ## Steps

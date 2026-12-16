@@ -1,7 +1,7 @@
 {
   "name": "mangayo",
   "interface": {
-    "displayName": "MangaYo"
+    "displayName": "MangaYo!"
   },
   "plugins": [
     {
