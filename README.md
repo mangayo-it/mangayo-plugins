@@ -4,14 +4,16 @@ Plugins that let Claude and ChatGPT/Codex search the catalogue of [MangaYo](http
 manga shop: live prices (VAT and discounts included), availability, preorders, every edition and volume of a
 series, and series subscriptions.
 
-Each plugin is a thin package around the public MangaYo MCP server
-([mangayo-it/mangayo-mcp](https://github.com/mangayo-it/mangayo-mcp), `https://mcp.mangayo.it/`) plus two skills
-that tell the assistant how to use it well:
+Each plugin is a thin package around the public MangaYo MCP server, `https://mcp.mangayo.it/mcp`, plus two skills that
+tell the assistant how to use it well:
 
 | Skill | What it does |
 |---|---|
-| `mangayo-shopping` | Find a volume or series, tell the editions apart, quote price and availability exactly as the shop does, always link the product page |
+| `mangayo-catalogue` | Find a volume or series, tell the editions apart, quote price and availability exactly as the shop does, always link the product page |
 | `manga-recommendations` | Suggest what to read or give as a gift, and check each suggestion is actually buyable before presenting it |
+
+The server has four read-only tools: `search_products`, `get_product`, `get_related_products` and `get_series`.
+Assistants that support MCP Apps show their results as product cards.
 
 No account and no authentication: the server exposes only what any visitor of mangayo.it can see. Buying happens
 on mangayo.it.
@@ -22,6 +24,7 @@ on mangayo.it.
 - "Su MangaYo quali volumi di Berserk Deluxe Edition sono disponibili?"
 - "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
 - "Che edizioni di Dandadan vende MangaYo e che differenza c'è di prezzo?"
+- "Ho finito Chainsaw Man: cosa c'è di simile su MangaYo?"
 
 No test account is needed: there is no login, and the data is the live public catalogue.
 
@@ -41,22 +44,23 @@ No test account is needed: there is no login, and the data is the live public ca
 | No results | Use the Italian title as the shop writes it ("L'attacco dei giganti 3"), fewer words, no price filter. |
 | Price differs from the website | Prices are live, cached 60 s; a discount that just started or ended can lag a minute. The cart on mangayo.it is final. |
 | An adult title is missing | Adult-only titles are not served to AI assistants; they are on mangayo.it. |
-| The tools do not appear | Check the connector URL is `https://mcp.mangayo.it/` and the plugin is enabled (`/plugin` in Claude Code). |
+| The tools do not appear | Check the connector URL is `https://mcp.mangayo.it/mcp` and the plugin is enabled (`/plugin` in Claude Code). |
 
 ## Policy compliance
 
 Checked against the [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy):
 read-only tools with `title`, `readOnlyHint` and `destructiveHint` annotations; tool descriptions that say when to use
 them; no conversation data collected, even for logs; no adult content; no instructions loaded from elsewhere;
-skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. Server-side
-details are in the [mangayo-mcp README](https://github.com/mangayo-it/mangayo-mcp#directory-compliance).
+skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. What the server
+processes is on its [privacy page](https://mcp.mangayo.it/privacy).
 
 ## Layout
 
 ```
 skills/                          canonical skills (edit these)
 plugins/claude/mangayo/          Claude plugin: .claude-plugin/plugin.json, .mcp.json, skills/ (synced copy)
-plugins/openai/mangayo/          ChatGPT/Codex plugin: .codex-plugin/plugin.json, .mcp.json, skills/ (synced copy)
+plugins/openai/mangayo/          ChatGPT plugin: plugin.json, mcp.json, skills/ (synced copy); .codex-plugin/ and .mcp.json
+                                 are the fallback for older Codex versions, keep them in step
 .claude-plugin/marketplace.json  Claude Code marketplace
 .agents/plugins/marketplace.json Codex marketplace
 scripts/                         sync, validate, package
@@ -83,11 +87,11 @@ codex plugin marketplace add mangayo-it/mangayo-plugins
 then install `mangayo` from `/plugins`.
 
 **Claude (claude.ai, desktop) and ChatGPT, without the plugin**: add a custom connector with the URL
-`https://mcp.mangayo.it/`. That gives the tools without the skills.
+`https://mcp.mangayo.it/mcp`. That gives the tools without the skills.
 
 ## Release
 
-1. Bump `version` in both `plugin.json` files and in `.claude-plugin/marketplace.json` (`npm test` checks they match).
+1. Bump `version` in the three `plugin.json` files and in `.claude-plugin/marketplace.json` (`npm test` checks they match).
 2. `npm test && npm run package`: writes `dist/mangayo-claude-<v>.zip` and `dist/mangayo-openai-<v>.zip`.
 3. Claude: upload the ZIP in claude.ai, or submit the repo to the Anthropic plugin directory.
    ChatGPT: submit from the OpenAI Platform dashboard. It needs a verified organisation, the domain check served by

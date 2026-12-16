@@ -1,5 +1,8 @@
 {
   "mcpServers": {
-    "mangayo": { "type": "http", "url": "https://mcp.mangayo.it/" }
+    "mangayo": {
+      "type": "http",
+      "url": "https://mcp.mangayo.it/mcp"
+    }
   }
 }

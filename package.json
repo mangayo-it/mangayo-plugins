@@ -1,7 +1,7 @@
 {
   "name": "mangayo-plugins",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.1",
   "description": "MangaYo plugins for Claude and ChatGPT/Codex, on top of the public MangaYo MCP server.",
   "license": "MIT",
   "scripts": {

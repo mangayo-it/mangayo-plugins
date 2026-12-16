@@ -1,0 +1,88 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "MangaYo! S.r.l.",
+    "email": "servizioclienti@mangayo.it"
+  },
+  "description": "Search MangaYo!'s manga catalogue / Cerca manga nel catalogo MangaYo!.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Entertainment",
+        "defaultPrompt": [
+          "Cerca manga su MangaYo! / Find manga on MangaYo!",
+          "Cerca un volume specifico / Find a specific manga volume",
+          "Mostrami serie e volumi disponibili / Show me series and available volumes"
+        ],
+        "developerName": "MangaYo! S.r.l.",
+        "displayName": "MangaYo!",
+        "longDescription": "IT: Cerca manga nel catalogo MangaYo!, scopri serie, volumi ed edizioni e consulta le informazioni disponibili sui prodotti. Apri le schede prodotto direttamente su MangaYo!. Il plugin offre esclusivamente la ricerca del catalogo: non gestisce acquisti, ordini o pagamenti. EN: Search MangaYo!'s manga catalogue, discover series, volumes and editions, view available product information, and open product pages on MangaYo!. This plugin provides catalogue search only; it does not handle purchases, orders or payments.",
+        "shortDescription": "Cerca manga / Find manga",
+        "websiteURL": "https://mangayo.it/",
+        "supportURL": "https://mangayo.it/contattaci",
+        "privacyPolicyURL": "https://mangayo.it/content/8-privacy-policy",
+        "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni",
+        "logo": "./assets/mangayo-app-icon.png",
+        "composerIcon": "./assets/mangayo-app-icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Price and availability of one volume",
+              "prompt": "Is One Piece 110 available on MangaYo, and how much does it cost?",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Finds volume 110 in the editions the shop sells (\"One Piece - Blu 110\" and \"One Piece New Edition - Bianca 110\") and reports, for each, the price in euros and the current availability exactly as the tool returns them, with the link to its page on mangayo.it. Stock changes daily: if a volume is out of stock the answer says so and does not present another volume as the one asked for."
+            },
+            {
+              "description": "Search by genre with a price limit and availability filter",
+              "prompt": "Find horror manga on MangaYo under 10 euros that I can order right now.",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Searches with a maximum price of 10 and only available products. Returns a short list of manga, every one at 10 euros or less and in stock or open for preorder, each with price, availability and link to mangayo.it."
+            },
+            {
+              "description": "All the volumes and editions of a series",
+              "prompt": "Which volumes and editions of Dandadan does MangaYo sell? Is there a subscription to the series?",
+              "tools_triggered": "get_series",
+              "expected_behavior": "Lists the editions of Dandadan sold by the shop (Italian standard edition, Japanese edition and others) with the volumes available in each, tells apart what is in stock, sold out or announced, and mentions the series subscription with its discount and link."
+            },
+            {
+              "description": "Details of one product",
+              "prompt": "Tell me about Frieren volume 1 on MangaYo: authors, publisher, genres, plot and price.",
+              "tools_triggered": "search_products, get_product",
+              "expected_behavior": "Finds \"Frieren - Oltre la fine del viaggio 1\" and reports its authors (Kanehito Yamada, Tsukasa Abe), publisher (J-POP), genres, a short description, the current price in euros and availability, with the link to the product page."
+            },
+            {
+              "description": "What to read next",
+              "prompt": "I just finished Chainsaw Man 1 and loved it. What can I get next on MangaYo?",
+              "tools_triggered": "search_products, get_related_products",
+              "expected_behavior": "Finds Chainsaw Man 1, then suggests related products returned by the tool and says why each is related: the next volumes of the series, other editions, works by the same author or similar series. Each suggestion has its price, availability and link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General manga knowledge, with no intent to buy: the assistant answers on its own, without searching the shop.",
+              "prompt": "Who created Naruto, and how does the story end?",
+              "expected_behavior": "The plugin is not used. The assistant answers from general knowledge."
+            },
+            {
+              "description": "An existing order: the plugin only reads the public catalogue and has no access to accounts, orders or shipping.",
+              "prompt": "Where is my MangaYo order and when will it arrive?",
+              "expected_behavior": "The plugin is not used. The assistant says it cannot see orders and sends the user to their account or to customer support on mangayo.it."
+            },
+            {
+              "description": "Prices on another shop: the plugin only knows MangaYo's catalogue.",
+              "prompt": "What is the cheapest price for Chainsaw Man 1 on Amazon?",
+              "expected_behavior": "The plugin is not used. The assistant does not present MangaYo's price as Amazon's."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Ask for a volume, a series or a reading suggestion, in Italian or English. New: full product details, similar titles and next volumes, and gift ideas, all with live prices and availability from MangaYo!."
+      }
+    }
+  },
+  "name": "mangayo",
+  "version": "0.3.1"
+}

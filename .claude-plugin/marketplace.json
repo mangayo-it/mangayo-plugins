@@ -3,20 +3,20 @@
   "name": "mangayo",
   "description": "MangaYo plugins for Claude: search the MangaYo manga catalogue.",
   "owner": {
-    "name": "MangaYo",
-    "url": "https://mangayo.it",
-    "email": "servizioclienti@mangayo.it"
+    "name": "MangaYo! S.r.l.",
+    "email": "servizioclienti@mangayo.it",
+    "url": "https://mangayo.it"
   },
   "plugins": [
     {
       "name": "mangayo",
       "source": "./plugins/claude/mangayo/",
-      "description": "Cerca nel catalogo di MangaYo, il negozio online italiano di manga, fumetti giapponesi, collezionabili e card game. Prezzi aggiornati in tempo reale (IVA e sconti inclusi), disponibilità, preordini, tutte le edizioni e i volumi di una serie, abbonamenti. Chiedi un volume, una serie o un consiglio di lettura: Claude ti dice cosa c'è e ti dà il link al prodotto su mangayo.it. Sola lettura, nessun account.",
-      "version": "0.2.0",
+      "description": "Cerca manga nel catalogo MangaYo!: serie, volumi ed edizioni con prezzi e disponibilità aggiornati e link al prodotto su mangayo.it. Sola lettura: non gestisce acquisti, ordini o pagamenti. / Search MangaYo!'s manga catalogue: series, volumes and editions with live prices and availability, and links to mangayo.it. Read-only: no purchases, orders or payments.",
+      "version": "0.3.1",
       "author": {
-        "name": "MangaYo",
-        "url": "https://mangayo.it",
-        "email": "servizioclienti@mangayo.it"
+        "name": "MangaYo! S.r.l.",
+        "email": "servizioclienti@mangayo.it",
+        "url": "https://mangayo.it"
       },
       "homepage": "https://mangayo.it",
       "license": "MIT",

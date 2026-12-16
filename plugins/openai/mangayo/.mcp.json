@@ -1,3 +1,9 @@
 {
-  "mangayo": { "url": "https://mcp.mangayo.it/" }
+  "mcpServers": {
+    "mangayo-catalogue": {
+      "type": "streamable-http",
+      "url": "https://mcp.mangayo.it/mcp",
+      "headers": {}
+    }
+  }
 }
