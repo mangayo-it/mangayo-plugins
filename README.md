@@ -4,14 +4,16 @@ Plugins that let Claude and ChatGPT/Codex search the catalogue of [MangaYo](http
 manga shop: live prices (VAT and discounts included), availability, preorders, every edition and volume of a
 series, and series subscriptions.
 
-Each plugin is a thin package around the public MangaYo MCP server
-([mangayo-it/mangayo-mcp](https://github.com/mangayo-it/mangayo-mcp), `https://mcp.mangayo.it/`) plus two skills
-that tell the assistant how to use it well:
+Each plugin is a thin package around the public MangaYo MCP server, `https://mcp.mangayo.it/`, plus two skills that
+tell the assistant how to use it well:
 
 | Skill | What it does |
 |---|---|
 | `mangayo-shopping` | Find a volume or series, tell the editions apart, quote price and availability exactly as the shop does, always link the product page |
 | `manga-recommendations` | Suggest what to read or give as a gift, and check each suggestion is actually buyable before presenting it |
+
+The server has four read-only tools: `search_products`, `get_product`, `get_related_products` and `get_series`.
+Assistants that support MCP Apps show their results as product cards.
 
 No account and no authentication: the server exposes only what any visitor of mangayo.it can see. Buying happens
 on mangayo.it.
@@ -22,6 +24,7 @@ on mangayo.it.
 - "Su MangaYo quali volumi di Berserk Deluxe Edition sono disponibili?"
 - "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
 - "Che edizioni di Dandadan vende MangaYo e che differenza c'è di prezzo?"
+- "Ho finito Chainsaw Man: cosa c'è di simile su MangaYo?"
 
 No test account is needed: there is no login, and the data is the live public catalogue.
 
@@ -48,8 +51,8 @@ No test account is needed: there is no login, and the data is the live public ca
 Checked against the [Anthropic Software Directory Policy](https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy):
 read-only tools with `title`, `readOnlyHint` and `destructiveHint` annotations; tool descriptions that say when to use
 them; no conversation data collected, even for logs; no adult content; no instructions loaded from elsewhere;
-skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. Server-side
-details are in the [mangayo-mcp README](https://github.com/mangayo-it/mangayo-mcp#directory-compliance).
+skills that trigger only on MangaYo or a buying intent and never steer the user towards the shop. What the server
+processes is on its [privacy page](https://mcp.mangayo.it/privacy).
 
 ## Layout
 

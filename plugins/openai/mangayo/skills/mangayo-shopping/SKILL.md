@@ -6,8 +6,8 @@ description: Find manga, Japanese comics, collectibles and card games on MangaYo
 # Shopping on MangaYo
 
 MangaYo (mangayo.it) is an Italian online shop for manga, Japanese comics, collectibles and card games. The MangaYo
-tools read the live catalogue: `search_products` and `get_series`. You cannot buy for the user. Send them to the
-link instead.
+tools read the live catalogue: `search_products`, `get_product`, `get_related_products` and `get_series`. You cannot
+buy for the user. Send them to the link instead.
 
 ## Finding a product
 
@@ -19,9 +19,14 @@ link instead.
    user wants. Do not pick one silently.
 3. When the user wants "all of", "where I left off" or "the next volume", call `get_series`. It lists every
    edition and volume, with availability for each.
-4. Send the tools only the search itself: a title, an author, a short description. Never names, emails, addresses
+4. When the user settles on one product, or asks about it again later, call `get_product` with its `id`: it reads
+   price and availability from the shop at that moment, with description and genres.
+5. When the volume they want is out of stock, offer `get_related_products`: the same volume in another edition, the
+   next volumes, similar series. Each result has a `reason`; say it in your own words.
+6. Where the results already appear as product cards, do not list them all again: comment on what matters.
+7. Send the tools only the search itself: a title, an author, a short description. Never names, emails, addresses
    or anything else about the user.
-5. Leave `includeDetails` off for price and availability checks. Turn it on only when you need the description,
+8. Leave `includeDetails` off for price and availability checks. Turn it on only when you need the description,
    genres or cover, for example to explain what a series is about.
 
 ## Reporting what you found
