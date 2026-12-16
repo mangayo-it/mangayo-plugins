@@ -25,7 +25,7 @@ if (openaiMcp.mcpServers["mangayo-catalogue"].extensions["com.openai"].auth.type
 const cases = [openaiRoot, openai].map((m) => m.extensions["com.openai"].review.test_cases);
 if (cases[0].positive.length !== 5 || cases[0].negative.length !== 3) errors.push("OpenAI review needs 5 positive and 3 negative test cases");
 if (JSON.stringify(cases[0]) !== JSON.stringify(cases[1])) errors.push("the two OpenAI manifests have different test cases");
-for (const p of ["claude", "openai"]) if (!existsSync(join(root, "plugins", p, "mangayo/assets/mangayo-app-icon.png"))) errors.push(`${p}: icon missing`);
+for (const p of ["claude/mangayo/.claude-plugin/icon.png", "openai/mangayo/assets/mangayo-app-icon.png"]) if (!existsSync(join(root, "plugins", p))) errors.push(`${p}: icon missing`);
 if (/(mcp|plugin)$/i.test(openai.interface.displayName)) errors.push("OpenAI displayName must not end in MCP or Plugin");
 
 for (const name of readdirSync(join(root, "skills"))) {

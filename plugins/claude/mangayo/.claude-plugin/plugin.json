@@ -21,7 +21,7 @@
     "italia",
     "mangayo"
   ],
-  "icon": "./assets/mangayo-app-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://mcp.mangayo.it/",
   "supportUrl": "https://mcp.mangayo.it/support",
   "privacyPolicyUrl": "https://mcp.mangayo.it/privacy",
