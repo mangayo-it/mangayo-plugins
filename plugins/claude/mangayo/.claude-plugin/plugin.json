@@ -3,7 +3,7 @@
   "name": "mangayo",
   "displayName": "MangaYo!",
   "description": "Cerca manga nel catalogo MangaYo!: serie, volumi ed edizioni con prezzi e disponibilità aggiornati e link al prodotto su mangayo.it. Sola lettura: non gestisce acquisti, ordini o pagamenti. / Search MangaYo!'s manga catalogue: series, volumes and editions with live prices and availability, and links to mangayo.it. Read-only: no purchases, orders or payments.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "MangaYo! S.r.l.",
     "email": "servizioclienti@mangayo.it",

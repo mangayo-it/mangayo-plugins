@@ -21,6 +21,10 @@ const urls = new Set([claudeMcp, openaiMcp, codexMcp].flatMap((m) => Object.valu
 if (urls.size !== 1) errors.push(`the plugins point at different MCP URLs: ${[...urls].join(", ")}`);
 // OpenAI's portal reads the sign-in settings from mcp.json: the server has none.
 if (openaiMcp.mcpServers["mangayo-catalogue"].extensions["com.openai"].auth.type !== "none") errors.push("OpenAI auth must be none");
+// OpenAI's review wants exactly five positive and three negative cases, the same in both manifests.
+const cases = [openaiRoot, openai].map((m) => m.extensions["com.openai"].review.test_cases);
+if (cases[0].positive.length !== 5 || cases[0].negative.length !== 3) errors.push("OpenAI review needs 5 positive and 3 negative test cases");
+if (JSON.stringify(cases[0]) !== JSON.stringify(cases[1])) errors.push("the two OpenAI manifests have different test cases");
 for (const p of ["claude", "openai"]) if (!existsSync(join(root, "plugins", p, "mangayo/assets/mangayo-app-icon.png"))) errors.push(`${p}: icon missing`);
 if (/(mcp|plugin)$/i.test(openai.interface.displayName)) errors.push("OpenAI displayName must not end in MCP or Plugin");
 
