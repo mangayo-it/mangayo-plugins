@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "MangaYo! S.r.l.",
+    "email": "servizioclienti@mangayo.it"
+  },
+  "description": "Search MangaYo!'s manga catalogue / Cerca manga nel catalogo MangaYo!.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "category": "Entertainment",
+        "defaultPrompt": [
+          "Cerca manga su MangaYo! / Find manga on MangaYo!",
+          "Cerca un volume specifico / Find a specific manga volume",
+          "Mostrami serie e volumi disponibili / Show me series and available volumes"
+        ],
+        "developerName": "MangaYo! S.r.l.",
+        "displayName": "MangaYo!",
+        "longDescription": "IT: Cerca manga nel catalogo MangaYo!, scopri serie, volumi ed edizioni e consulta le informazioni disponibili sui prodotti. Apri le schede prodotto direttamente su MangaYo!. Il plugin offre esclusivamente la ricerca del catalogo: non gestisce acquisti, ordini o pagamenti. EN: Search MangaYo!'s manga catalogue, discover series, volumes and editions, view available product information, and open product pages on MangaYo!. This plugin provides catalogue search only; it does not handle purchases, orders or payments.",
+        "shortDescription": "Cerca manga / Find manga",
+        "websiteURL": "https://mangayo.it/",
+        "supportURL": "https://mangayo.it/contattaci",
+        "privacyPolicyURL": "https://mangayo.it/content/8-privacy-policy",
+        "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni",
+        "logo": "./assets/mangayo-app-icon.png",
+        "composerIcon": "./assets/mangayo-app-icon.png"
+      },
+      "publication": {
+        "release_notes": "Adds product details and related products to the skills, and a manga recommendations skill."
+      }
+    }
+  },
+  "name": "mangayo",
+  "version": "0.3.0"
+}

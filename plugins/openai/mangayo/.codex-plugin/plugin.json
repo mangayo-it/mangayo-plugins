@@ -1,39 +1,38 @@
 {
+  "interface": {
+    "category": "Entertainment",
+    "defaultPrompt": [
+      "Cerca manga su MangaYo! / Find manga on MangaYo!",
+      "Cerca un volume specifico / Find a specific manga volume",
+      "Mostrami serie e volumi disponibili / Show me series and available volumes"
+    ],
+    "developerName": "MangaYo! S.r.l.",
+    "displayName": "MangaYo!",
+    "longDescription": "IT: Cerca manga nel catalogo MangaYo!, scopri serie, volumi ed edizioni e consulta le informazioni disponibili sui prodotti. Apri le schede prodotto direttamente su MangaYo!. Il plugin offre esclusivamente la ricerca del catalogo: non gestisce acquisti, ordini o pagamenti. EN: Search MangaYo!'s manga catalogue, discover series, volumes and editions, view available product information, and open product pages on MangaYo!. This plugin provides catalogue search only; it does not handle purchases, orders or payments.",
+    "shortDescription": "Cerca manga / Find manga",
+    "websiteURL": "https://mangayo.it/",
+    "supportURL": "https://mangayo.it/contattaci",
+    "privacyPolicyURL": "https://mangayo.it/content/8-privacy-policy",
+    "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni",
+    "logo": "./assets/mangayo-app-icon.png",
+    "composerIcon": "./assets/mangayo-app-icon.png",
+    "capabilities": []
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "Adds product details and related products to the skills, and a manga recommendations skill."
+      }
+    }
+  },
   "name": "mangayo",
   "version": "0.3.0",
-  "description": "Search MangaYo, the Italian online manga shop: live prices, availability, preorders, every edition and volume of a series, subscriptions.",
+  "description": "Search MangaYo!'s manga catalogue / Cerca manga nel catalogo MangaYo!.",
   "author": {
-    "name": "MangaYo",
-    "url": "https://mangayo.it",
+    "name": "MangaYo! S.r.l.",
     "email": "servizioclienti@mangayo.it"
   },
-  "homepage": "https://mangayo.it",
-  "repository": "https://github.com/mangayo-it/mangayo-plugins",
-  "license": "MIT",
-  "keywords": [
-    "manga",
-    "fumetti",
-    "anime",
-    "shopping",
-    "ecommerce",
-    "italia",
-    "mangayo"
-  ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
-  "interface": {
-    "displayName": "MangaYo",
-    "shortDescription": "Manga, fumetti e collezionabili: prezzi e disponibilità in tempo reale.",
-    "longDescription": "Cerca nel catalogo di MangaYo, il negozio online italiano di manga, fumetti giapponesi, collezionabili e card game. Prezzi aggiornati in tempo reale (IVA e sconti inclusi), disponibilità, preordini, tutte le edizioni e i volumi di una serie, abbonamenti. Chiedi un volume, una serie o un consiglio di lettura: l'assistente trova cosa c'è e ti dà il link per comprarlo su mangayo.it.",
-    "developerName": "MangaYo",
-    "category": "Shopping",
-    "websiteURL": "https://mangayo.it",
-    "defaultPrompt": [
-      "Quanto costa One Piece 110 su MangaYo ed è disponibile?",
-      "Su MangaYo quali volumi di Berserk Deluxe Edition sono disponibili?",
-      "Consigliami un manga horror completo sotto i 50 euro, disponibile su MangaYo."
-    ],
-    "privacyPolicyURL": "https://mcp.mangayo.it/privacy",
-    "termsOfServiceURL": "https://mangayo.it/content/3-termini-e-condizioni"
-  }
+  "keywords": [],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
 }

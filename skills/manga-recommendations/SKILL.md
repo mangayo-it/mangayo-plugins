@@ -30,7 +30,7 @@ tools before you present it, so that every price and availability you give is re
 
 ## Rules
 
-- Prices, availability and links come only from the tools, and are never estimated (see the mangayo-shopping skill).
+- Prices, availability and links come only from the tools, and are never estimated (see the mangayo-catalogue skill).
 - Do not recommend something the tools say is `out_of_stock` without saying so plainly.
 - Respect age: for a young reader, avoid titles whose `genres` include `Ecchi` or `Splatter`, and say why you left
   them out if asked. Adult-only titles are never returned by the tools.

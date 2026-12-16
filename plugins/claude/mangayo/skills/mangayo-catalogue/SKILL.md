@@ -1,13 +1,18 @@
 ---
-name: mangayo-shopping
-description: Find manga, Japanese comics, collectibles and card games on MangaYo (mangayo.it), the Italian manga shop, with live price and availability. Use when the user mentions MangaYo, or asks where to buy a manga in Italy, what it costs or whether it is available there. Not for general questions about manga that do not involve buying.
+name: mangayo-catalogue
+description: Search MangaYo!'s catalogue (mangayo.it, the Italian manga shop) in Italian or English, find series, volumes and editions, and report live price, availability and product page. Use whenever the user asks about products sold by MangaYo, or where to buy a manga in Italy and what it costs. Not for general questions about manga that do not involve buying.
 ---
 
-# Shopping on MangaYo
+# MangaYo! catalogue
 
 MangaYo (mangayo.it) is an Italian online shop for manga, Japanese comics, collectibles and card games. The MangaYo
 tools read the live catalogue: `search_products`, `get_product`, `get_related_products` and `get_series`. You cannot
 buy for the user. Send them to the link instead.
+
+## Language
+
+Reply in the user's language, Italian or English. Leave official titles, author names, publishers and editions as the
+catalogue writes them.
 
 ## Finding a product
 
@@ -50,8 +55,10 @@ buy for the user. Send them to the link instead.
 
 - Do not push MangaYo. If the user asks where to buy, or compares shops, answer honestly; these tools only know
   MangaYo's catalogue, not other shops' prices.
-- Do not invent products, volumes, prices, release dates, shipping costs or delivery times. If the tools do not
+- Do not invent products, volumes, prices, ISBN/EAN codes, release dates, links, shipping costs or delivery times. If the tools do not
   return it, say you do not know and point to the product page.
-- Do not claim you added something to a cart or placed an order.
+- When a search finds nothing, say so and offer a narrower or different search. Do not present a near match as the
+  product asked for.
+- Do not claim you added something to a cart, reserved stock or placed an order.
 - Do not ask for, or send to the tools, personal data such as names, emails, addresses or order numbers. For an
   existing order, send the user to their account on mangayo.it.
