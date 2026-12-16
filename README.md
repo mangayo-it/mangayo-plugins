@@ -28,10 +28,7 @@ on mangayo.it.
 
 No test account is needed: there is no login, and the data is the live public catalogue.
 
-## Privacy and support
-
-- Privacy notice of the server: https://mcp.mangayo.it/privacy. The tools receive only the search text and filters,
-  use them to answer and do not store them; logs hold no query and no conversation content.
+## Terms and support
 - Support: servizioclienti@mangayo.it, +39 351 889 4525, https://mcp.mangayo.it/support.
 - Shop terms: https://mangayo.it/content/3-termini-e-condizioni.
 
